@@ -1,9 +1,10 @@
 package com.paynexa.log.consumer;
 
-import com.paynexa.log.dto.LogEvent;
+
 import com.paynexa.log.processor.LogProcessor;
 import com.paynexa.log.services.LogService;
 
+import com.paynexa.log_lib.dto.LogEvent;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaListener;

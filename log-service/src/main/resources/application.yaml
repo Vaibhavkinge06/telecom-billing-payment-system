@@ -19,9 +19,12 @@ spring:
           json:
             trusted:
               packages: "*"
+            value:
+               default:
+                 type: com.paynexa.log_lib.dto.LogEvent
 
   elasticsearch:
-    uris: http://localhost:9200
+    uris: http://localhost:29200
 
 management:
   endpoints:

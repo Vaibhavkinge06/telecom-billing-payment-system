@@ -1,7 +1,7 @@
 package com.paynexa.log.processor;
 
 
-import com.paynexa.log.dto.LogEvent;
+import com.paynexa.log_lib.dto.LogEvent;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 

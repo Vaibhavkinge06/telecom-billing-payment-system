@@ -17,6 +17,7 @@ public class UserController {
 
     @GetMapping
     public String getServer() {
+        System.out.println("User--->Controller");
         LogEvent event = LogEvent.builder().serviceName("user-service").level("INFO").message("User API called").endpoint("/api/v1/users").timestamp(LocalDateTime.now()).build();
         kafkaLogProducer.publish(event);
         return "hello from User-service";
