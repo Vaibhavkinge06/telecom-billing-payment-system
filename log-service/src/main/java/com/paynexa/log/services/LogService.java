@@ -1,11 +1,11 @@
 package com.paynexa.log.services;
 
 
+import com.paynexa.log_lib.dto.LogEvent;
 import com.paynexa.log.entity.LogEntity;
 import com.paynexa.log.repository.LogRepository;
-import com.paynexa.log_lib.dto.LogEvent;
+
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -17,7 +17,7 @@ public class LogService {
 
     public void save(LogEvent
                              event) {
-
+        System.out.println("log service"+event.toString());
         LogEntity document = LogEntity.builder()
                 .serviceName(event.getServiceName())
                 .traceId(event.getTraceId())

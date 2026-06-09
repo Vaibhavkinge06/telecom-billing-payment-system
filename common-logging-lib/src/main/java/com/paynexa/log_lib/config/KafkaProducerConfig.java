@@ -1,5 +1,6 @@
 package com.paynexa.log_lib.config;
 
+import com.paynexa.log_lib.producer.KafkaLogProducer;
 import org.apache.kafka.clients.producer.ProducerConfig;
 import org.apache.kafka.common.serialization.StringSerializer;
 import org.springframework.beans.factory.annotation.Value;
@@ -27,8 +28,15 @@ public class KafkaProducerConfig{
         return new DefaultKafkaProducerFactory<>(config);
     }
 
+
+
     @Bean
     public KafkaTemplate<String, Object> kafkaTemplate() {
         return new KafkaTemplate<>(producerFactory());
+    }
+
+    @Bean
+    public KafkaLogProducer getLogProducer(){
+        return  new KafkaLogProducer(kafkaTemplate());
     }
 }

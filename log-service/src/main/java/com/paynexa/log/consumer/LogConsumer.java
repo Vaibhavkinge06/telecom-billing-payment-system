@@ -1,10 +1,11 @@
 package com.paynexa.log.consumer;
 
 
+import com.paynexa.log_lib.dto.LogEvent;
 import com.paynexa.log.processor.LogProcessor;
 import com.paynexa.log.services.LogService;
 
-import com.paynexa.log_lib.dto.LogEvent;
+
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.kafka.annotation.KafkaListener;
@@ -21,7 +22,7 @@ public class LogConsumer {
 
     @KafkaListener(topics = "logs-topic", groupId = "logging-group")
     public void consume(LogEvent event) {
-
+        System.out.println("consumer"+event.toString());
         log.info("Received log from: {}", event.getServiceName());
 
         LogEvent processedEvent = logProcessor.process(event);
