@@ -1,0 +1,12 @@
+<configuration>
+
+    <appender name="KAFKA"
+              class="com.paynexa.log_lib.appender.KafkaLogAppender"/>
+
+    <root level="INFO">
+
+        <appender-ref ref="KAFKA"/>
+
+    </root>
+
+</configuration>
